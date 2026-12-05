@@ -1,0 +1,34 @@
+name: Concurrency Workflow
+
+
+on:
+  push:
+  - 'feature/*'
+  - main
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Create File
+              run: mkdir wensch
+
+
+           - name: List Files
+             run: ls -laih
+
+
+    deploy:
+         runs-on: ubuntu-latest
+         steps:
+            - name: Check process
+              run: ps aux --sort=%cpu
+
+            - name: Checked Memory
+              run: free -h
+
+        

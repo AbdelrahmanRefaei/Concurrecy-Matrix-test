@@ -10,11 +10,10 @@ on:
       - 'feature/*'
       - main
 
-concurrency:
-  group: test-${{ github.ref }}
-  cancel-in-progress: true
+
 
 jobs:
+  
     test:
         runs-on: ubuntu-latest
         steps:
@@ -27,6 +26,10 @@ jobs:
 
 
     deploy:
+          concurrency:
+          group: test-${{ github.ref }}
+          cancel-in-progress: true
+
          runs-on: ubuntu-latest
          steps:
             - name: Check process

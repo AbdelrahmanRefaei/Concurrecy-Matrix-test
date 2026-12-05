@@ -13,17 +13,17 @@ on:
    
       
 
-
 jobs:
   setup-node:
     strategy:
       matrix:
-          os: [ubuntu-latest,macos-latest]
-          versions: [16,18,20]
+        os: [ubuntu-latest, macos-latest]
+        versions: [16, 18, 20]
 
     runs-on: ${{ matrix.os }}
+
     steps:
-       - name: Install Node
-         uses: actions/setups-node@v7
-         with:
-           node-version: ${{ matrix.versions }}
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.versions }}

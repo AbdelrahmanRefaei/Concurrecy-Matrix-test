@@ -19,8 +19,8 @@ jobs:
               run: mkdir wensch
 
 
-           - name: List Files
-             run: ls -laih
+            - name: List Files
+              run: ls -laih
 
 
     deploy:

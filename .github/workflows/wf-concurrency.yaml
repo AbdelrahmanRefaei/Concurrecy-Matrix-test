@@ -12,30 +12,18 @@ on:
 
    
       
-      
+
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  strategy:
+    matrix:
+      os: [ubuntu-latest,macos-latest]
+      versions: [16,18,20]
+
+  setup-node:
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Create File
-        run: mkdir wensch
-
-      - name: List Files
-        run: ls -laih
-
-
-  deploy:
-    concurrency:
-      group: test-${{ github.ref }}
-      cancel-in-progress: true
-
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check process
-        run: ps aux --sort=%cpu
-
-      - name: Check Memory
-        run: free -h
-
-        
+      - name: Install Node
+        uses: actions/setups-node@v7
+        with:
+          node-version: ${{ matrix.versions }}

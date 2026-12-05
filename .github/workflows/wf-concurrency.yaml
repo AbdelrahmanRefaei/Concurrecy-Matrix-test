@@ -5,8 +5,9 @@ name: Concurrency Workflow
 
 on:
   push:
-  - 'feature/*'
-  - main
+    branches:
+      - 'feature/*'
+      - main
 
 concurrency:
   group: test-${{ github.ref }}

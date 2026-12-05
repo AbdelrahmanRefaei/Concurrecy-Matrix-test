@@ -11,7 +11,7 @@ on:
       - main
 
 
-      
+
 
 jobs:
   
@@ -31,12 +31,12 @@ jobs:
           group: test-${{ github.ref }}
           cancel-in-progress: true
 
-         runs-on: ubuntu-latest
-         steps:
-            - name: Check process
-              run: ps aux --sort=%cpu
+        runs-on: ubuntu-latest
+        steps:
+           - name: Check process
+             run: ps aux --sort=%cpu
 
-            - name: Checked Memory
-              run: free -h
+           - name: Checked Memory
+             run: free -h
 
         

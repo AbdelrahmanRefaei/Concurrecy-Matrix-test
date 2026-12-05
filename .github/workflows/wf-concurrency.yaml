@@ -17,13 +17,15 @@ jobs:
   setup-node:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        versions: [16, 18, 20]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        images: [hello-world, alpine]
 
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Install Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.versions }}
+      - name: Docker Install
+        run: docker info
+
+      - name: run image
+        run: docker run ${{ matrix.images }}
+        

@@ -10,9 +10,6 @@ on:
       - 'feature/*'
       - main
 
-   
-      
-
 jobs:
   setup-node:
     strategy:

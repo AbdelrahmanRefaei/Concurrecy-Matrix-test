@@ -22,7 +22,7 @@ jobs:
             - name: Install Cowsay Package
               run: |
               chmod +x cowsay.sh
-              ./script.sh
+              ./cowsay.sh
 
             - name: upload artifact
               uses: actions/upload-artifact@v7

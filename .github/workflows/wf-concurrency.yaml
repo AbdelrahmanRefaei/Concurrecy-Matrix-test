@@ -6,16 +6,16 @@ on:
       - 'feature/*'
       - main
 
-      
+
 jobs:
   docker-check:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         images: [hello-world, alpine]
-      exclude:
-        - os: macos-latest
-          images: alpine
+        exclude:
+          - os: macos-latest
+            images: alpine
 
     runs-on: ${{ matrix.os }}
 

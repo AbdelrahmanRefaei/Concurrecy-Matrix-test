@@ -8,7 +8,7 @@ on:
 
 
 jobs:
-  setup-node:
+  docker-check:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]

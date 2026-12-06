@@ -14,8 +14,8 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         images: [hello-world, alpine]
         exclude:
-          os: macos-latest
-          images: alpine
+          - os: macos-latest
+            images: alpine
 
     runs-on: ${{ matrix.os }}
 

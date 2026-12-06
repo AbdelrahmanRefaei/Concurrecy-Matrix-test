@@ -6,6 +6,7 @@ on:
       - 'feature/*'
       - main
 
+      
 jobs:
   docker-check:
     strategy:

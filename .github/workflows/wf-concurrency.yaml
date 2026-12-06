@@ -1,10 +1,5 @@
 name: Concurrency Workflow
 
-
-
-
-
-
 on:
   push:
     branches:
@@ -24,6 +19,5 @@ jobs:
       - name: Docker Install
         run: docker info
 
-      - name: run image
+      - name: Run Image
         run: docker run ${{ matrix.images }}
-        

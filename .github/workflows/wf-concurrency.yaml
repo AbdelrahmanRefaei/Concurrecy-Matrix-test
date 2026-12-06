@@ -1,4 +1,4 @@
-name: Concurrency Workflow
+name: Workflow
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - 'feature/*'
       - main
 
+      
 jobs:
   setup-node:
     strategy:

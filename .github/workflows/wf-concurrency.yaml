@@ -10,11 +10,9 @@ jobs:
   docker-check:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, ubuntu-20.4, windows-latest]
         images: [hello-world, alpine]
         exclude:
-          - os: macos-latest
-            images: alpine
           - os: windows-latest
             images: alpine
 
